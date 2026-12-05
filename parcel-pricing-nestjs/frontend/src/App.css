@@ -376,9 +376,10 @@ button:disabled {
 
   /* Reason: Rounds the error message corners by 8px. */
   /* Reason: Rounds the error message corners by 8px. */
-  
+
   border-radius: 8px;
 
+  /* Reason: Adds 20px space below the error message. */
   /* Reason: Adds 20px space below the error message. */
   margin-bottom: 20px;
 
