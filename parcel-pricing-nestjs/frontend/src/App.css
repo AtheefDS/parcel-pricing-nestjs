@@ -371,6 +371,7 @@ button:disabled {
   color: #991b1b;
 
   /* Reason: Adds 15px internal spacing around the error message. */
+  /* Reason: Adds 15px internal spacing around the error message. */
   padding: 15px;
 
   /* Reason: Rounds the error message corners by 8px. */
