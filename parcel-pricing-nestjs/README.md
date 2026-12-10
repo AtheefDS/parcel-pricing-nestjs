@@ -1,67 +1,72 @@
-# Parcel Pricing System (NestJS + React)
+﻿# Parcel Pricing System
 
-Same system as the original Spring Boot version, with the backend rewritten in NestJS.
-The API contract (URL, port, JSON, error messages, CORS rules) is identical,
-so the React frontend works as before.
+Enter a parcel category, its weight in kilograms, and its packed dimensions in centimeters to get a delivery estimate in Sri Lankan rupees.
 
-```
-backend/    NestJS API  (port 8080)
-frontend/   React + Vite (port 5173)
-```
+## Run locally
 
-## Run
+Use two terminals from the project root.
 
-Terminal 1 - backend
-```
+In the first terminal, run the NestJS API.
+
+```powershell
 cd backend
 npm install
 npm run start:dev
 ```
-Check: http://localhost:8080/api/parcels/test
 
-Terminal 2 - frontend
-```
+In the second terminal, run the React frontend.
+
+```powershell
 cd frontend
 npm install
 npm run dev
 ```
-Open http://localhost:5173
 
-To use another API address, copy `frontend/.env.example` to `frontend/.env` and edit `VITE_API_URL`.
-To change the backend port: `PORT=3000 npm run start:dev`.
+Open http://localhost:5173. To check that the API is running, open http://localhost:8080/api/parcels/test.
 
-## API
+Set the backend port with `$env:PORT = '3000'` before starting NestJS if you need a different port. Copy `frontend/.env.example` to `frontend/.env`, update `VITE_API_URL` to match, and restart Vite.
 
-`POST /api/parcels/calculate`
+## How the code works
+
+1. [App.jsx](frontend/src/App.jsx) holds the form values and shows the estimate, loading state, or error. Browser inputs provide strings, so the submit handler converts the measurements to numbers before sending JSON.
+2. [parcels.controller.ts](backend/src/parcels/parcels.controller.ts) handles the API routes. NestJS validates the request against [pricing-request.dto.ts](backend/src/parcels/dto/pricing-request.dto.ts) before the controller calculates a price. That keeps the validation rules consistent for every API caller.
+3. [pricing.service.ts](backend/src/parcels/pricing.service.ts) applies the pricing rules. Keeping this logic in its own service lets the unit tests run the calculation without starting the server.
+4. [validation.ts](backend/src/common/validation.ts) and [all-exceptions.filter.ts](backend/src/common/all-exceptions.filter.ts) turn validation failures and other errors into JSON the frontend can display.
+5. React displays the returned total and each charge. [App.css](frontend/src/App.css) puts the form beside the estimate when there is room and stacks them on narrow screens.
+
+## Pricing rules
+
+- The base charge is Rs. 150 for Document, Rs. 250 for Normal, and Rs. 400 for Fragile.
+- Volumetric weight is length × width × height ÷ 5,000. It accounts for the space a parcel takes up.
+- Chargeable weight is the larger of the actual and volumetric weights, rounded up to the next whole kilogram when needed. Each chargeable kilogram costs Rs. 100.
+- A parcel with any side longer than 50 cm gets one Rs. 250 surcharge.
+- The total adds the base charge, weight charge, and any surcharge.
+
+## API example
+
+Send this JSON to `POST /api/parcels/calculate`.
+
 ```json
 { "category": "NORMAL", "weight": 2.5, "length": 70, "width": 30, "height": 20 }
 ```
-`category` is DOCUMENT | NORMAL | FRAGILE. Response:
+
+The example parcel has a volumetric weight of 8.4 kg and is billed at 9 kg. Its total is Rs. 1,400.
+
 ```json
-{ "category": "NORMAL", "actualWeight": 2.5, "volumetricWeight": 8.4, "chargeableWeight": 9,
-  "baseCharge": 250, "weightCharge": 900, "oversizedSurcharge": 250, "totalPrice": 1400 }
+{
+  "category": "NORMAL",
+  "actualWeight": 2.5,
+  "volumetricWeight": 8.4,
+  "chargeableWeight": 9,
+  "baseCharge": 250,
+  "weightCharge": 900,
+  "oversizedSurcharge": 250,
+  "totalPrice": 1400
+}
 ```
 
-Pricing rules: base charge DOCUMENT 150 / NORMAL 250 / FRAGILE 400; volumetric weight = L*W*H / 5000;
-chargeable weight = ceil(max(actual, volumetric)); Rs. 100 per kg; Rs. 250 surcharge if any side > 50 cm.
+Invalid requests return HTTP 400 with field messages such as `{ "weight": "Weight must be greater than zero" }` or a general `error` message. Unexpected server errors return HTTP 500.
 
-Errors: 400 `{ "weight": "Weight must be greater than zero" }` (field rules),
-400 `{ "error": "Invalid request data. Check category and numeric values." }` (bad body),
-500 `{ "error": "Something went wrong" }`.
+## Checks
 
-## Tests
-```
-cd backend
-npm test            # unit
-npm run test:e2e    # API tests
-```
-
-## Where things moved from Spring Boot
-| Spring Boot | NestJS |
-|---|---|
-| ParcelController | backend/src/parcels/parcels.controller.ts |
-| PricingService | backend/src/parcels/pricing.service.ts |
-| ParcelCategory | backend/src/parcels/parcel-category.enum.ts |
-| PricingRequest / PricingResponse | backend/src/parcels/dto/ |
-| GlobalExceptionHandler | backend/src/common/all-exceptions.filter.ts + validation.ts |
-| CorsConfig | `enableCors` in backend/src/main.ts |
+Run `npm test`, `npm run test:e2e`, and `npm run build` from `backend`. Run `npm run lint` and `npm run build` from `frontend`.
