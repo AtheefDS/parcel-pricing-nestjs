@@ -67,6 +67,21 @@ The example parcel has a volumetric weight of 8.4 kg and is billed at 9 kg. Its 
 
 Invalid requests return HTTP 400 with field messages such as `{ "weight": "Weight must be greater than zero" }` or a general `error` message. Unexpected server errors return HTTP 500.
 
+## What the setup files do
+
+Standard JSON files use a format that does not support comments. Here is what the main settings mean.
+
+| File | What it is for |
+|---|---|
+| `backend/package.json` | Lists the NestJS packages, the commands that start or build the API, and the Jest settings for unit tests. |
+| `frontend/package.json` | Lists React and Vite, plus the commands that start, build, preview, and lint the frontend. |
+| `package-lock.json` in each folder | Records the exact package versions npm resolved so another installation can use the same versions. npm manages these files. |
+| `backend/nest-cli.json` | Tells NestJS to look in `src` and use `tsconfig.build.json` when it builds. The output folder is cleaned before each build so old files are cleared. |
+| `backend/tsconfig.json` | Tells TypeScript how to check and compile the backend code. |
+| `backend/tsconfig.build.json` | Reuses the backend TypeScript settings and skips tests and generated files during the build. |
+| `backend/test/jest-e2e.json` | Tells Jest to run the API tests in Node and use `ts-jest` to read the TypeScript test files. |
+| `frontend/.env.example` | Shows the API address the frontend expects. Copy it to `.env` to set a different address. |
+
 ## Checks
 
 Run `npm test`, `npm run test:e2e`, and `npm run build` from `backend`. Run `npm run lint` and `npm run build` from `frontend`.

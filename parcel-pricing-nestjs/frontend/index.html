@@ -1,13 +1,23 @@
 <!doctype html>
+<!-- This is the first page the browser loads. React builds the calculator inside it. -->
+<!-- Tell screen readers to use English. -->
 <html lang="en">
+  <!-- Group the information the browser reads about this page. -->
   <head>
+    <!-- Use UTF-8 to show letters and symbols correctly. -->
     <meta charset="UTF-8" />
+    <!-- Set the icon shown on the browser tab. -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Fit the layout to the width of the device. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Set the title shown on the browser tab. -->
     <title>Parcel Pricing System</title>
   </head>
+  <!-- Start the visible part of the page. -->
   <body>
+    <!-- Give React a place to render the calculator. -->
     <div id="root"></div>
+    <!-- Load the JavaScript module that starts React. -->
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

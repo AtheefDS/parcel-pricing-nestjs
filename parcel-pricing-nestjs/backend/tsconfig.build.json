@@ -1,4 +1,7 @@
+// Use these TypeScript settings when building the backend.
 {
+  // Start with the same rules used to check the backend source code.
   "extends": "./tsconfig.json",
+  // Compile the app source without including tests, packages, or past build output.
   "exclude": ["node_modules", "test", "dist", "**/*.spec.ts"]
 }

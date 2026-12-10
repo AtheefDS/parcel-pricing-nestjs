@@ -1,3 +1,4 @@
+// These tests send HTTP requests to check how the full API behaves.
 
 // Import Test to create a NestJS testing environment.
 import { Test } from '@nestjs/testing';

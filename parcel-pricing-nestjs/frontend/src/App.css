@@ -1,4 +1,6 @@
+/* These styles arrange the parcel form and estimate and adapt them to small screens. */
 .page {
+  /* Keep the element within the space available. */
   width: min(68rem, calc(100% - 2rem));
   margin-inline: auto;
   padding-block: clamp(2.5rem, 7vw, 6rem);
@@ -11,6 +13,7 @@
 }
 
 .page-header h1 {
+  /* Set the space outside the element. */
   margin: 0 0 0.5rem;
   font: 400 clamp(3rem, 8vw, 5.5rem) / 1 Georgia, serif;
   letter-spacing: -0.055em;
@@ -20,21 +23,30 @@
 .form-panel > p,
 .quote-body p,
 .hint {
+  /* Set the space outside the element. */
   margin: 0;
+  /* Choose a readable text color for this surface. */
   color: var(--muted-text);
+  /* Leave room between lines of text. */
   line-height: 1.55;
 }
 
 .calculator {
+  /* Set how the items inside this element are arranged. */
   display: grid;
+  /* Set the widths of the columns. */
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   align-items: start;
+  /* Leave space between the items. */
   gap: 1.25rem;
 }
 
 .panel {
+  /* Set the color behind the content. */
   background: #fffefa;
+  /* Mark the edge of the element. */
   border: 1px solid var(--border);
+  /* Round the corners. */
   border-radius: 1rem;
   box-shadow: 0 7px 22px #2838240a;
 }
@@ -42,100 +54,141 @@
 .form-panel,
 .quote-header,
 .quote-body {
+  /* Leave space inside the edges of the element. */
   padding: clamp(1.25rem, 3vw, 2rem);
 }
 
 h2 {
+  /* Set the space outside the element. */
   margin: 0 0 0.4rem;
+  /* Set the size of the text. */
   font-size: 1.4rem;
 }
 
 fieldset {
   min-inline-size: 0;
+  /* Set the space outside the element. */
   margin: 0;
+  /* Leave space inside the edges of the element. */
   padding: 0;
+  /* Mark the edge of the element. */
   border: 0;
 }
 
 .form-fields {
+  /* Set how the items inside this element are arranged. */
   display: grid;
+  /* Leave space between the items. */
   gap: 1.15rem;
   margin-top: 1.5rem;
 }
 
 .field {
+  /* Set how the items inside this element are arranged. */
   display: grid;
+  /* Leave space between the items. */
   gap: 0.4rem;
   min-width: 0;
+  /* Set the size of the text. */
   font-size: 0.9rem;
+  /* Set how strongly the text stands out. */
   font-weight: 600;
 }
 
 .unit {
+  /* Choose a readable text color for this surface. */
   color: var(--muted-text);
+  /* Set how strongly the text stands out. */
   font-weight: 400;
 }
 
 .field input,
 .field select {
+  /* Keep the element within the space available. */
   width: 100%;
+  /* Keep the control tall enough to click or tap. */
   min-height: 2.9rem;
+  /* Leave space inside the edges of the element. */
   padding: 0.6rem 0.7rem;
+  /* Mark the edge of the element. */
   border: 1px solid #a7b2a8;
+  /* Round the corners. */
   border-radius: 0.5rem;
+  /* Set the color behind the content. */
   background: #fff;
+  /* Choose a readable text color for this surface. */
   color: inherit;
+  /* Set the size of the text. */
   font-size: 1rem;
 }
 
 .dimensions legend {
   margin-bottom: 0.55rem;
+  /* Leave space inside the edges of the element. */
   padding: 0;
+  /* Set how strongly the text stands out. */
   font-weight: 700;
 }
 
 .dimension-fields {
+  /* Set how the items inside this element are arranged. */
   display: grid;
+  /* Set the widths of the columns. */
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* Leave space between the items. */
   gap: 0.65rem;
 }
 
 .hint {
   margin-top: 0.55rem;
+  /* Set the size of the text. */
   font-size: 0.85rem;
 }
 
 .actions {
+  /* Set how the items inside this element are arranged. */
   display: flex;
+  /* Leave space between the items. */
   gap: 0.65rem;
   margin-top: 0.3rem;
 }
 
 .actions button {
+  /* Keep the control tall enough to click or tap. */
   min-height: 2.9rem;
+  /* Leave space inside the edges of the element. */
   padding: 0.6rem 1rem;
+  /* Mark the edge of the element. */
   border: 1px solid var(--green);
+  /* Round the corners. */
   border-radius: 0.5rem;
+  /* Set how strongly the text stands out. */
   font-weight: 600;
   cursor: pointer;
 }
 
 .primary-button {
   flex: 1;
+  /* Set the color behind the content. */
   background: var(--green);
+  /* Choose a readable text color for this surface. */
   color: #fff;
 }
 
 .primary-button:enabled:hover {
+  /* Set the color behind the content. */
   background: #193729;
 }
 
 .reset-button {
+  /* Set the color behind the content. */
   background: transparent;
+  /* Choose a readable text color for this surface. */
   color: var(--green);
 }
 
 .reset-button:enabled:hover {
+  /* Set the color behind the content. */
   background: #eef1e9;
 }
 
@@ -145,62 +198,87 @@ fieldset {
 }
 
 .error-message {
+  /* Set the space outside the element. */
   margin: 1rem 0 0;
+  /* Leave space inside the edges of the element. */
   padding: 0.75rem;
+  /* Round the corners. */
   border-radius: 0.5rem;
+  /* Set the color behind the content. */
   background: #feebe5;
+  /* Choose a readable text color for this surface. */
   color: #8c2b20;
 }
 
 .quote-header {
+  /* Round the corners. */
   border-radius: calc(1rem - 1px) calc(1rem - 1px) 0 0;
+  /* Set the color behind the content. */
   background: var(--green);
+  /* Choose a readable text color for this surface. */
   color: #fffefa;
 }
 
 .quote-header p {
+  /* Set the space outside the element. */
   margin: 1.75rem 0 0.3rem;
+  /* Choose a readable text color for this surface. */
   color: #dceadf;
 }
 
 .quote-total {
+  /* Set how the items inside this element are arranged. */
   display: block;
   font: 400 clamp(2rem, 4vw, 3rem) / 1.1 Georgia, serif;
   overflow-wrap: anywhere;
 }
 
 .quote-body h3 {
+  /* Set the space outside the element. */
   margin: 0 0 0.5rem;
+  /* Set the size of the text. */
   font-size: 1rem;
 }
 
 .breakdown {
+  /* Set how the items inside this element are arranged. */
   display: grid;
+  /* Set the widths of the columns. */
   grid-template-columns: auto minmax(0, 1fr);
+  /* Leave space between the items. */
   gap: 0.65rem 1rem;
+  /* Set the space outside the element. */
   margin: 1rem 0 0;
+  /* Set the size of the text. */
   font-size: 0.9rem;
 }
 
 .breakdown dt {
+  /* Choose a readable text color for this surface. */
   color: var(--muted-text);
 }
 
 .breakdown dd {
+  /* Set the space outside the element. */
   margin: 0;
   text-align: right;
+  /* Set how strongly the text stands out. */
   font-weight: 600;
   overflow-wrap: anywhere;
 }
 
+/* Change the layout when the screen is too narrow for the wider layout. */
 @media (max-width: 47rem) {
   .calculator {
+    /* Set the widths of the columns. */
     grid-template-columns: 1fr;
   }
 }
 
+/* Change the layout when the screen is too narrow for the wider layout. */
 @media (max-width: 24rem) {
   .dimension-fields {
+    /* Set the widths of the columns. */
     grid-template-columns: 1fr;
   }
 }
