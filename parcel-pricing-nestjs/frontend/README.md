@@ -1,16 +1,10 @@
-# React + Vite
+# Parcel pricing frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React renders the form and estimate. Vite starts the local development server and builds the frontend for deployment.
 
-Currently, two official plugins are available:
+- [App.jsx](src/App.jsx) handles the form, calls the NestJS API, and displays the estimate.
+- [App.css](src/App.css) styles the calculator layout.
+- [index.css](src/index.css) defines the shared colors, fonts, and focus styles.
+- [main.jsx](src/main.jsx) starts React.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+See the [project README](../README.md) for setup, pricing rules, and a sample request.
