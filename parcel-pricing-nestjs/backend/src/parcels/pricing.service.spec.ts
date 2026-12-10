@@ -1,4 +1,4 @@
-
+﻿// These tests check the pricing maths by calling the service directly.
 // Import ParcelCategory enum.
 // We use this to select parcel categories in our test inputs.
 import { ParcelCategory } from './parcel-category.enum';

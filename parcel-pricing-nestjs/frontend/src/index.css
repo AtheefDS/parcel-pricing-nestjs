@@ -1,28 +1,41 @@
+﻿/* These styles set the shared colors, fonts, and keyboard focus outline. */
 :root {
+  /* Choose a readable font and give the browser fallback choices. */
   font-family: "Segoe UI", system-ui, sans-serif;
+  /* Set the text color so it stays readable against its background. */
   color: #202e25;
+  /* Set the surface color for this part of the page. */
   background: #f5f3eb;
+  /* Use the font styles that the font provides. */
   font-synthesis: none;
+  /* Save a shared color so it can be reused across the styles. */
   --muted-text: #536358;
+  /* Save a shared color so it can be reused across the styles. */
   --border: #dedfd5;
+  /* Save a shared color so it can be reused across the styles. */
   --green: #254b39;
 }
 
 * {
+  /* Count padding and borders as part of the element's width. */
   box-sizing: border-box;
 }
 
 body {
+  /* Set the space outside the element. */
   margin: 0;
 }
 
 button,
 input,
 select {
+  /* Set the font size, line height, and typeface together. */
   font: inherit;
 }
 
 :focus-visible {
+  /* Give keyboard users a visible focus indicator. */
   outline: 3px solid #517d62;
+  /* Leave a gap between the control and its focus outline. */
   outline-offset: 3px;
 }
